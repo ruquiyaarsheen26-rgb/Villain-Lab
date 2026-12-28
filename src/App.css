@@ -1,0 +1,853 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f7e9c5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  --gold: #e4c276;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 24px clamp(20px, 6vw, 88px) 22px;
+  isolation: isolate;
+  background-image:
+    radial-gradient(
+      ellipse at 72% 15%,
+      rgba(255,255,255,.09),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 15% 85%,
+      rgba(0,0,0,.22),
+      transparent 42%
+    );
+  transition: background-color .45s ease;
+}
+
+/* THE FIVE BACKGROUND COLOURS */
+
+.app-shell.sienna {
+  --gold: #f0c77c;
+  background-color: #9d492f;
+}
+
+.app-shell.bronze {
+  --gold: #f0c77c;
+  background-color: #805027;
+}
+
+.app-shell.indigo {
+  --gold: #e8ca82;
+  background-color: #171d43;
+}
+
+.app-shell.venom {
+  --gold: #e2c879;
+  background-color: #244a35;
+}
+
+.app-shell.gold {
+  --gold: #fff0bd;
+  background-color: #88742f;
+}
+
+.ambient-stars {
+  position: absolute;
+  inset: 7% 4% auto;
+  color: rgba(255,232,172,.62);
+  letter-spacing: 22px;
+  pointer-events: none;
+  font-size: 19px;
+  z-index: -1;
+}
+
+.topbar {
+  height: 42px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(245,218,153,.24);
+}
+
+.wordmark {
+  background: none;
+  border: 0;
+  color: var(--gold);
+  font: 700 12px "Cinzel", serif;
+  letter-spacing: 2.4px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.topbar-note,
+.eyebrow,
+.microcopy,
+.quiz-meta,
+.question-footnote,
+.footer-mark,
+.portrait-caption {
+  font-family: "Cinzel", serif;
+  letter-spacing: 1.7px;
+  font-size: 10px;
+  color: var(--gold);
+}
+
+/* WELCOME SCREEN */
+
+.welcome-screen {
+  min-height: calc(100vh - 112px);
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 5vw;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.welcome-copy {
+  padding: 48px 0 55px;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+}
+
+.welcome-copy .eyebrow {
+  font: italic 500 21px "Cormorant Garamond", serif;
+  letter-spacing: .2px;
+  color: #f4d99a;
+}
+
+h1 {
+  margin: 0;
+  font: 700 clamp(62px, 9vw, 126px)/.82 "Cinzel", serif;
+  letter-spacing: -5px;
+  color: #f7dfa0;
+  text-shadow: 0 4px 22px rgba(0,0,0,.18);
+}
+
+h1 span {
+  display: block;
+  font-size: .38em;
+  letter-spacing: 5px;
+  margin: 0 0 12px 7px;
+}
+
+h1 em {
+  display: inline-block;
+  font-style: normal;
+  color: #fff0c9;
+  background: #5c1e2b;
+  border: 2px solid #e5bd65;
+  outline: 1px solid #e5bd65;
+  outline-offset: 5px;
+  padding: 7px 17px 13px;
+  margin: 12px 0 0;
+  transform: rotate(-2deg);
+}
+
+.welcome-subtitle {
+  font: italic 600 clamp(22px, 2.5vw, 31px)/1.25
+    "Cormorant Garamond", serif;
+  margin: 32px 0 29px;
+  color: #fff0d5;
+}
+
+/* ROUNDED GOLD BUTTON */
+
+.start-button {
+  border: 2px solid #fff0bd;
+  outline: 1px solid #5b3516;
+  outline-offset: 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f2d28b, #c18a3f);
+  color: #28180f;
+  padding: 19px 34px;
+  min-width: 300px;
+  font: 700 13px "Cinzel", serif;
+  letter-spacing: 2px;
+  box-shadow:
+    0 8px 24px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.6);
+  cursor: pointer;
+  transition:
+    transform .2s,
+    filter .2s,
+    box-shadow .2s;
+}
+
+.start-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 12px 30px rgba(0,0,0,.3),
+    0 0 20px rgba(255,218,143,.22);
+}
+
+.microcopy {
+  margin-top: 24px;
+  color: #f2dba7;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+/* MAGICAL LABORATORY DECORATION */
+
+.welcome-art {
+  min-height: 440px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(242,210,139,.25);
+  border-radius: 48% 48% 42% 42%;
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(255,220,143,.16),
+      rgba(0,0,0,.05) 48%,
+      transparent 70%
+    );
+}
+
+.welcome-art:before {
+  content: "";
+  position: absolute;
+  width: 62%;
+  height: 78%;
+  border: 2px solid rgba(242,210,139,.65);
+  border-radius: 48% 48% 10px 10px;
+  box-shadow:
+    inset 0 0 30px rgba(255,211,118,.12),
+    0 0 28px rgba(255,211,118,.1);
+}
+
+.welcome-art:after {
+  content: "";
+  position: absolute;
+  bottom: 17%;
+  width: 74%;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d7a74e,
+    transparent
+  );
+  box-shadow: 0 14px 0 -3px rgba(0,0,0,.2);
+}
+
+.welcome-art p {
+  position: absolute;
+  bottom: 7%;
+  z-index: 2;
+  text-align: center;
+  font: 600 12px "Cinzel", serif;
+  letter-spacing: 3px;
+  color: #f1d38d;
+  line-height: 2;
+}
+
+.welcome-art small {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.potion {
+  position: absolute;
+  z-index: 1;
+  bottom: 26%;
+  width: 76px;
+  height: 110px;
+  border: 3px solid rgba(255,223,159,.72);
+  border-radius: 35% 35% 42% 42%;
+  box-shadow:
+    inset 0 0 20px rgba(255,255,255,.22),
+    0 0 25px rgba(255,255,255,.12);
+}
+
+.potion:before {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 23px;
+  border: 3px solid rgba(255,223,159,.72);
+  border-bottom: 0;
+  left: 20px;
+  top: -22px;
+  border-radius: 6px 6px 0 0;
+}
+
+.potion-pink {
+  left: 19%;
+  background: linear-gradient(
+    180deg,
+    transparent 20%,
+    #bd4772 21%,
+    #e98b9e
+  );
+  transform: rotate(-8deg);
+}
+
+.potion-gold {
+  right: 19%;
+  background: linear-gradient(
+    180deg,
+    transparent 20%,
+    #c28a31 21%,
+    #f4d67f
+  );
+  transform: rotate(8deg);
+}
+
+.cauldron {
+  position: absolute;
+  z-index: 2;
+  bottom: 25%;
+  left: 39%;
+  width: 23%;
+  height: 90px;
+  border-radius: 15% 15% 40% 40%;
+  display: grid;
+  place-items: center;
+  color: #f1cf76;
+  font-size: 35px;
+  background: radial-gradient(
+    ellipse at 50% 8%,
+    #e7a847 0 13%,
+    #241523 15% 100%
+  );
+  border: 4px solid #a77b37;
+  box-shadow: 0 14px 22px rgba(0,0,0,.35);
+}
+
+.orb {
+  position: absolute;
+  color: #ffe6a0;
+  text-shadow: 0 0 15px #ffe6a0;
+  font-size: 30px;
+}
+
+.orb-one {
+  top: 18%;
+  left: 22%;
+}
+
+.orb-two {
+  top: 27%;
+  right: 19%;
+}
+
+/* FOOTER */
+
+.footer-mark {
+  text-align: center;
+  color: rgba(255,230,178,.75);
+  font-size: 9px;
+}
+
+.footer-mark span {
+  padding: 0 12px;
+  color: #f5d47d;
+}
+
+/* QUIZ SCREEN */
+
+.quiz-screen {
+  min-height: calc(100vh - 112px);
+  margin: 20px auto 0;
+  max-width: 1320px;
+  border: 1px solid rgba(255,224,159,.45);
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255,255,255,.12),
+      transparent 50%
+    ),
+    rgba(0,0,0,.10);
+  display: flex;
+  align-items: center;
+  padding: clamp(25px, 5vw, 66px);
+  box-shadow: 0 18px 55px rgba(0,0,0,.25);
+}
+
+.quiz-inner {
+  width: min(790px, 100%);
+  margin: auto;
+}
+
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 13px;
+  color: #f6d995;
+}
+
+.progress-track {
+  height: 4px;
+  background: rgba(255,255,255,.2);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 45px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #b9793e, #f8dc96);
+  border-radius: 99px;
+  transition: width .35s;
+}
+
+.quiz-inner h2 {
+  font: 600 clamp(34px, 5vw, 58px)/1.08
+    "Cormorant Garamond", serif;
+  color: #fff0ce;
+  max-width: 760px;
+  margin: 0 0 32px;
+  text-shadow: 0 3px 18px rgba(0,0,0,.35);
+}
+
+/* ROUNDED ANSWER BUTTONS */
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.answer-button {
+  min-height: 83px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  border: 1px solid rgba(255,231,181,.8);
+  border-radius: 22px;
+  padding: 17px 20px;
+  color: #241b18;
+  font: 600 16px/1.35 "Cormorant Garamond", serif;
+  cursor: pointer;
+  box-shadow:
+    0 8px 18px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.42);
+  transition:
+    transform .18s,
+    filter .18s,
+    box-shadow .18s;
+}
+
+.answer-button:hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.01);
+  filter: brightness(1.1);
+  box-shadow:
+    0 12px 24px rgba(0,0,0,.28),
+    0 0 16px rgba(255,225,159,.2);
+}
+
+.answer-button:disabled {
+  cursor: default;
+}
+
+/* BUTTON COLOURS MATCH THE BACKGROUND PALETTE */
+
+.answer-1 {
+  background: linear-gradient(135deg, #edc27c, #c98545);
+}
+
+.answer-2 {
+  background: linear-gradient(135deg, #e4c7a0, #b87949);
+}
+
+.answer-3 {
+  background: linear-gradient(135deg, #d2c4e8, #9586b8);
+}
+
+.answer-4 {
+  background: linear-gradient(135deg, #d6d69b, #8eaa70);
+}
+
+.answer-star,
+.answer-sparkle {
+  color: #69411e;
+  flex: none;
+  font-size: 17px;
+}
+
+.answer-sparkle {
+  margin-left: auto;
+  opacity: .8;
+}
+
+.answer-button.selected {
+  outline: 3px solid #fff0bd;
+  outline-offset: 3px;
+  transform: scale(1.015);
+}
+
+.question-footnote {
+  margin: 28px 0 0;
+  text-align: center;
+  color: #f5dca6;
+  font-size: 9px;
+}
+
+/* RESULT SCREEN */
+
+.result-screen {
+  min-height: calc(100vh - 112px);
+  max-width: 1320px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: 3vw;
+  padding: 38px 0;
+}
+
+.result-copy {
+  padding: 30px 0;
+  max-width: 600px;
+}
+
+.result-copy h2 {
+  margin: 0;
+  color: #fff0c5;
+  font: 700 clamp(48px, 7vw, 88px)/.95
+    "Cinzel", serif;
+  letter-spacing: -2px;
+  text-shadow: 0 4px 18px rgba(0,0,0,.2);
+}
+
+.result-title {
+  font: italic 600 clamp(25px, 3vw, 36px)
+    "Cormorant Garamond", serif;
+  margin: 15px 0 20px;
+}
+
+.gold-rule {
+  width: 65%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    #f1d18a,
+    transparent
+  );
+  margin: 0 0 23px;
+}
+
+.result-description {
+  color: #fff0d7;
+  font: 500 18px/1.65 "Cormorant Garamond", serif;
+  max-width: 500px;
+}
+
+blockquote {
+  margin: 32px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--gold);
+  color: #fff0d7;
+  font: italic 600 25px/1.3
+    "Cormorant Garamond", serif;
+}
+
+blockquote cite {
+  display: block;
+  margin-top: 15px;
+  color: var(--gold);
+  font: 700 10px "Cinzel", serif;
+  letter-spacing: 2px;
+  font-style: normal;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.start-button.compact {
+  min-width: 0;
+  padding: 15px 23px;
+  font-size: 11px;
+}
+
+.restart-button {
+  border: 1px solid rgba(255,231,181,.65);
+  border-radius: 999px;
+  color: #fff0ce;
+  background: rgba(0,0,0,.16);
+  padding: 15px 23px;
+  cursor: pointer;
+  font: 600 11px "Cinzel", serif;
+  letter-spacing: 1.5px;
+  transition: background .2s;
+}
+
+.restart-button:hover {
+  background: rgba(255,255,255,.12);
+}
+
+/* VILLAIN PORTRAIT */
+
+.portrait-wrap {
+  position: relative;
+  min-height: 600px;
+  height: min(72vh, 760px);
+  overflow: hidden;
+  border-radius: 48% 48% 18px 18px;
+  border: 1px solid rgba(255,224,159,.48);
+  background: rgba(0,0,0,.15);
+  box-shadow: 0 18px 45px rgba(0,0,0,.28);
+}
+
+.villain-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: saturate(.94);
+}
+
+.portrait-wrap:after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(
+    transparent,
+    rgba(10,5,10,.58)
+  );
+  pointer-events: none;
+}
+
+.portrait-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 20px;
+  left: 24px;
+  right: 24px;
+  color: #f6d995;
+  display: flex;
+  justify-content: space-between;
+}
+
+.portrait-caption span {
+  color: #fff0bd;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+  .app-shell {
+    padding: 18px 18px 16px;
+  }
+
+  .topbar-note {
+    font-size: 8px;
+  }
+
+  .welcome-screen,
+  .result-screen {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-screen {
+    padding: 25px 0;
+    gap: 15px;
+  }
+
+  .welcome-copy {
+    padding: 22px 0 10px;
+  }
+
+  .welcome-art {
+    min-height: 300px;
+  }
+
+  .welcome-art p {
+    bottom: 4%;
+  }
+
+  .quiz-screen {
+    padding: 25px 18px;
+    min-height: calc(100vh - 105px);
+  }
+
+  .progress-track {
+    margin-bottom: 32px;
+  }
+
+  .answer-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .answer-button {
+    min-height: 66px;
+  }
+
+  .result-screen {
+    gap: 10px;
+    padding: 20px 0 35px;
+  }
+
+  .result-copy {
+    padding: 20px 0 5px;
+  }
+
+  .portrait-wrap {
+    min-height: 420px;
+    height: 58vh;
+    order: -1;
+  }
+
+  .result-copy h2 {
+    font-size: clamp(42px, 12vw, 68px);
+  }
+}
+
+@media (max-width: 420px) {
+  .start-button {
+    min-width: 0;
+    width: 100%;
+    padding: 17px 15px;
+  }
+
+  h1 {
+    letter-spacing: -3px;
+  }
+
+  .microcopy {
+    line-height: 1.8;
+  }
+
+  .quiz-inner h2 {
+    font-size: 36px;
+  }
+
+  .quiz-meta {
+    font-size: 8px;
+  }
+}
+/* BURNT SIENNA */
+.app-shell.sienna .answer-1 {
+  background: linear-gradient(135deg, #f2d28b, #c18a3f);
+}
+
+.app-shell.sienna .answer-2 {
+  background: linear-gradient(135deg, #e9b69b, #bd7657);
+}
+
+.app-shell.sienna .answer-3 {
+  background: linear-gradient(135deg, #e8d9b8, #c5a66e);
+}
+
+.app-shell.sienna .answer-4 {
+  background: linear-gradient(135deg, #d6c5a5, #a88b68);
+}
+
+/* MOLTEN BRONZE */
+.app-shell.bronze .answer-1 {
+  background: linear-gradient(135deg, #f1d18b, #c18a3f);
+}
+
+.app-shell.bronze .answer-2 {
+  background: linear-gradient(135deg, #d9a16b, #a95e39);
+}
+
+.app-shell.bronze .answer-3 {
+  background: linear-gradient(135deg, #e9d9b9, #c5b18a);
+}
+
+.app-shell.bronze .answer-4 {
+  background: linear-gradient(135deg, #d0c5a7, #91845f);
+}
+
+/* MIDNIGHT INDIGO */
+.app-shell.indigo .answer-1 {
+  background: linear-gradient(135deg, #f1d18b, #c18a3f);
+}
+
+.app-shell.indigo .answer-2 {
+  background: linear-gradient(135deg, #d9a16b, #a95e39);
+}
+
+.app-shell.indigo .answer-3 {
+  background: linear-gradient(135deg, #b8d4cb, #6e9d91);
+}
+
+.app-shell.indigo .answer-4 {
+  background: linear-gradient(135deg, #e9d9b9, #c5b18a);
+}
+
+/* VENOM GREEN */
+.app-shell.venom .answer-1 {
+  background: linear-gradient(135deg, #e9d18b, #b78a3d);
+}
+
+.app-shell.venom .answer-2 {
+  background: linear-gradient(135deg, #d6c49a, #a88b5b);
+}
+
+.app-shell.venom .answer-3 {
+  background: linear-gradient(135deg, #c6d9b1, #88a477);
+}
+
+.app-shell.venom .answer-4 {
+  background: linear-gradient(135deg, #e7b38b, #b96d4b);
+}
+
+/* DECAYED GOLD */
+.app-shell.gold .answer-1 {
+  background: linear-gradient(135deg, #f0d99b, #c9a64f);
+}
+
+.app-shell.gold .answer-2 {
+  background: linear-gradient(135deg, #d9a16b, #a95e39);
+}
+
+.app-shell.gold .answer-3 {
+  background: linear-gradient(135deg, #c5c9a0, #87936b);
+}
+
+.app-shell.gold .answer-4 {
+  background: linear-gradient(135deg, #c6c3d9, #8983a9);
+}
+
+.music-toggle {
+  border: 1px solid rgba(230, 195, 132, 0.65);
+  background: rgba(20, 20, 20, 0.22);
+  color: #f4dfb7;
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.music-toggle:hover {
+  background: rgba(230, 195, 132, 0.2);
+  transform: translateY(-2px);
+}
