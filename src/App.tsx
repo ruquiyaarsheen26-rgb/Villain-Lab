@@ -2,12 +2,7 @@
 import { useMemo, useRef, useState } from "react";
 import "./App.css";
 
-type VillainId =
-  | "scar"
-  | "ursula"
-  | "hades"
-  | "maleficent"
-  | "cruella";
+type VillainId = "scar" | "ursula" | "hades" | "maleficent" | "cruella";
 
 type Answer = {
   text: string;
@@ -34,8 +29,7 @@ const villains: Villain[] = [
     id: "scar",
     name: "SCAR",
     title: "The Dramatic Mastermind",
-    description:
-      "You are always three steps ahead. You read the room, spot every weakness and rarely make a move without knowing exactly how the story ends. You don't need to be the loudest person in the room to command it.",
+    description: "You are always three steps ahead. You read the room, spot every weakness and rarely make a move without knowing exactly how the story ends. You don't need to be the loudest person in the room to command it.",
     quote: "I'm surrounded by idiots.",
     portrait: "/images/scar.jpg",
     accent: "#E9B66F",
@@ -44,8 +38,7 @@ const villains: Villain[] = [
     id: "ursula",
     name: "URSULA",
     title: "The Charming Manipulator",
-    description:
-      "You know the power of a perfectly timed compliment. Persuasive, confident and impossible to underestimate, you can turn almost any conversation into an opportunity. Every deal has a catch — and you know it.",
+    description: "You know the power of a perfectly timed compliment. Persuasive, confident and impossible to underestimate, you can turn almost any conversation into an opportunity. Every deal has a catch — and you know it.",
     quote: "Everything has a price.",
     portrait: "/images/ursula.jpg",
     accent: "#69C9B5",
@@ -54,8 +47,7 @@ const villains: Villain[] = [
     id: "hades",
     name: "HADES",
     title: "The Sarcastic Chaos-Maker",
-    description:
-      "You bring quick wit, restless energy and a talent for turning a quiet room upside down. You are impatient with nonsense, allergic to boring situations and always ready with one more perfectly timed remark.",
+    description: "You bring quick wit, restless energy and a talent for turning a quiet room upside down. You are impatient with nonsense, allergic to boring situations and always ready with one more perfectly timed remark.",
     quote: "Is this a bad time?",
     portrait: "/images/hades.jpg",
     accent: "#E68A4C",
@@ -64,8 +56,7 @@ const villains: Villain[] = [
     id: "maleficent",
     name: "MALEFICENT",
     title: "The Elegant Powerhouse",
-    description:
-      "Calm, commanding and entirely your own person, you don't chase attention — it finds you. You move with intention, keep your standards high and never mistake quietness for weakness.",
+    description: "Calm, commanding and entirely your own person, you don't chase attention — it finds you. You move with intention, keep your standards high and never mistake quietness for weakness.",
     quote: "Well, well.",
     portrait: "/images/maleficent.jpg",
     accent: "#B9A5E8",
@@ -74,8 +65,7 @@ const villains: Villain[] = [
     id: "cruella",
     name: "CRUELLA DE VIL",
     title: "The Bold Fashion Icon",
-    description:
-      "You were never designed to blend in. Daring, expressive and unapologetically extravagant, you turn every entrance into an event. Your style is a statement and subtlety is someone else's problem.",
+    description: "You were never designed to blend in. Daring, expressive and unapologetically extravagant, you turn every entrance into an event. Your style is a statement and subtlety is someone else's problem.",
     quote: "Darling, looking fabulous is a full-time job.",
     portrait: "/images/cruella.jpg",
     accent: "#E6A0B5",
@@ -148,19 +138,10 @@ const questions: Question[] = [
   },
 ];
 
-const backgroundClasses = [
-  "sienna",
-  "bronze",
-  "indigo",
-  "venom",
-  "gold",
-];
+const backgroundClasses = ["sienna", "bronze", "indigo", "venom", "gold"];
 
 function App() {
-  const [screen, setScreen] = useState<
-    "welcome" | "quiz" | "result"
-  >("welcome");
-
+  const [screen, setScreen] = useState<"welcome" | "quiz" | "result">("welcome");
   const [questionIndex, setQuestionIndex] = useState(0);
 
   const [scores, setScores] = useState<Record<VillainId, number>>({
@@ -172,66 +153,51 @@ function App() {
   });
 
   const [picked, setPicked] = useState<number | null>(null);
-
   const [musicEnabled, setMusicEnabled] = useState(true);
 
   const welcomeAudio = useRef<HTMLAudioElement>(null);
   const revealAudio = useRef<HTMLAudioElement>(null);
 
   const winner = useMemo(() => {
-    const order: VillainId[] = [
-      "scar",
-      "ursula",
-      "hades",
-      "maleficent",
-      "cruella",
-    ];
+    const order: VillainId[] = ["scar", "ursula", "hades", "maleficent", "cruella"];
 
     const winningId = order.reduce(
-      (best, current) =>
-        scores[current] > scores[best] ? current : best,
+      (best, current) => scores[current] > scores[best] ? current : best,
       order[0]
     );
 
-    return villains.find(
-      (villain) => villain.id === winningId
-    )!;
+    return villains.find((villain) => villain.id === winningId)!;
   }, [scores]);
 
   const currentQuestion = questions[questionIndex];
 
-  // WELCOME MUSIC
-  function playWelcomeMusic() {
-    if (!musicEnabled) return;
+  async function playAudio(audio: HTMLAudioElement | null, label: string, loop: boolean) {
+    if (!audio || !musicEnabled) return;
 
-    revealAudio.current?.pause();
+    try {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.volume = 0.4;
+      audio.loop = loop;
 
-    if (welcomeAudio.current) {
-      welcomeAudio.current.currentTime = 0;
-
-      welcomeAudio.current.play().catch(() => {
-        console.log("Welcome music could not start.");
-      });
+      await audio.play();
+    } catch (error) {
+      console.error(`${label} could not play:`, error);
     }
   }
 
-  // VILLAIN REVEAL MUSIC
-  function playRevealMusic() {
-    welcomeAudio.current?.pause();
-
-    if (!musicEnabled || !revealAudio.current) return;
-
-    revealAudio.current.currentTime = 0;
-
-    revealAudio.current.play().catch(() => {
-      console.log("Reveal music could not start.");
-    });
+  async function playWelcomeMusic() {
+    revealAudio.current?.pause();
+    await playAudio(welcomeAudio.current, "Welcome music", true);
   }
 
-  // MUSIC ON / OFF
+  async function playRevealMusic() {
+    welcomeAudio.current?.pause();
+    await playAudio(revealAudio.current, "Reveal music", false);
+  }
+
   function toggleMusic() {
     const nextState = !musicEnabled;
-
     setMusicEnabled(nextState);
 
     if (!nextState) {
@@ -240,14 +206,15 @@ function App() {
       return;
     }
 
-    if (screen === "result") {
-      playRevealMusic();
-    } else {
-      playWelcomeMusic();
+    if (screen === "welcome") {
+      void playAudio(welcomeAudio.current, "Welcome music", true);
+    } else if (screen === "result") {
+      void playAudio(revealAudio.current, "Reveal music", false);
     }
   }
 
   function startQuiz() {
+    welcomeAudio.current?.pause();
     revealAudio.current?.pause();
 
     setQuestionIndex(0);
@@ -262,8 +229,7 @@ function App() {
     });
 
     setScreen("quiz");
-
-    playWelcomeMusic();
+    void playWelcomeMusic();
   }
 
   function chooseAnswer(answer: Answer, index: number) {
@@ -278,14 +244,10 @@ function App() {
 
     setScores(updatedScores);
 
-    // Start the reveal soundtrack on the final answer click.
-    if (questionIndex === questions.length - 1) {
-      playRevealMusic();
-    }
-
     window.setTimeout(() => {
       if (questionIndex === questions.length - 1) {
         setScreen("result");
+        void playRevealMusic();
       } else {
         setQuestionIndex((value) => value + 1);
         setPicked(null);
@@ -303,44 +265,28 @@ function App() {
         await navigator.share({
           title: "The Villain Lab",
           text: shareText,
+          url: window.location.href,
         });
       } else {
         await navigator.clipboard.writeText(shareText);
         window.alert("Your result has been copied!");
       }
     } catch {
-      // Sharing was cancelled or is unavailable.
+      // Sharing was cancelled or unavailable.
     }
   }
 
   const backgroundClass =
     screen === "quiz"
-      ? backgroundClasses[
-          questionIndex % backgroundClasses.length
-        ]
+      ? backgroundClasses[questionIndex % backgroundClasses.length]
       : screen === "welcome"
         ? "indigo"
-        : backgroundClasses[
-            villains.findIndex(
-              (villain) => villain.id === winner.id
-            )
-          ];
+        : backgroundClasses[villains.findIndex((villain) => villain.id === winner.id)];
 
   return (
     <main className={`app-shell ${backgroundClass}`}>
-
-      {/* AUDIO FILES */}
-      <audio
-        ref={welcomeAudio}
-        src="/audio/welcome.mp3"
-        preload="auto"
-      />
-
-      <audio
-        ref={revealAudio}
-        src="/audio/reveal.mp3"
-        preload="auto"
-      />
+      <audio ref={welcomeAudio} src="/audio/welcome.mp3" preload="auto" />
+      <audio ref={revealAudio} src="/audio/reveal.mp3" preload="auto" />
 
       <div className="ambient-stars" aria-hidden="true">
         ✦　·　✧　　 ·　✦　　·　✧
@@ -358,9 +304,7 @@ function App() {
           THE VILLAIN LAB
         </button>
 
-        <span className="topbar-note">
-          A PERSONALITY EXPERIMENT
-        </span>
+        <span className="topbar-note">A PERSONALITY EXPERIMENT</span>
 
         <button
           className="music-toggle"
@@ -374,49 +318,33 @@ function App() {
       {screen === "welcome" && (
         <section className="welcome-screen">
           <div className="welcome-copy">
-            <p className="eyebrow">
-              A personality quiz for the wickedly curious
-            </p>
-
+            <p className="eyebrow">A personality quiz for the wickedly curious</p>
             <h1>
               <span>THE</span>
               VILLAIN
               <br />
               <em>LAB</em>
             </h1>
-
             <p className="welcome-subtitle">
               Every villain has a little chaos in them.
               <br />
               Discover yours.
             </p>
-
-            <button
-              className="start-button"
-              onClick={startQuiz}
-            >
+            <button className="start-button" onClick={startQuiz}>
               ✦ &nbsp; START EXPERIMENT &nbsp; ✦
             </button>
-
             <p className="microcopy">
               ✦ SEVEN QUESTIONS &nbsp; · &nbsp; ONE VILLAIN
               &nbsp; · &nbsp; ZERO WRONG ANSWERS
             </p>
           </div>
 
-          <div
-            className="welcome-art"
-            role="img"
-            aria-label="An enchanted laboratory with magical potions"
-          >
+          <div className="welcome-art" role="img" aria-label="An enchanted laboratory with magical potions">
             <div className="orb orb-one">✧</div>
             <div className="orb orb-two">✦</div>
-
             <div className="potion potion-pink"></div>
             <div className="potion potion-gold"></div>
-
             <div className="cauldron">✦</div>
-
             <p>
               THE EXPERIMENT
               <br />
@@ -431,35 +359,24 @@ function App() {
           <div className="quiz-inner">
             <div className="quiz-meta">
               <span>THE VILLAIN LAB</span>
-              <span>
-                QUESTION {questionIndex + 1} / {questions.length}
-              </span>
+              <span>QUESTION {questionIndex + 1} / {questions.length}</span>
             </div>
 
             <div className="progress-track">
               <div
                 className="progress-fill"
-                style={{
-                  width: `${
-                    ((questionIndex + 1) / questions.length) * 100
-                  }%`,
-                }}
+                style={{ width: `${((questionIndex + 1) / questions.length) * 100}%` }}
               />
             </div>
 
-            <p className="eyebrow">
-              THE EXPERIMENT IS IN PROGRESS
-            </p>
-
+            <p className="eyebrow">THE EXPERIMENT IS IN PROGRESS</p>
             <h2>{currentQuestion.prompt}</h2>
 
             <div className="answer-grid">
               {currentQuestion.answers.map((answer, index) => (
                 <button
                   key={`${questionIndex}-${index}`}
-                  className={`answer-button answer-${index + 1} ${
-                    picked === index ? "selected" : ""
-                  }`}
+                  className={`answer-button answer-${index + 1} ${picked === index ? "selected" : ""}`}
                   onClick={() => chooseAnswer(answer, index)}
                   disabled={picked !== null}
                 >
@@ -480,24 +397,15 @@ function App() {
       {screen === "result" && (
         <section className="result-screen">
           <div className="result-copy">
-            <p className="eyebrow">
-              YOUR VILLAIN IDENTITY
-            </p>
-
+            <p className="eyebrow">YOUR VILLAIN IDENTITY</p>
             <h2>{winner.name}</h2>
 
-            <p
-              className="result-title"
-              style={{ color: winner.accent }}
-            >
+            <p className="result-title" style={{ color: winner.accent }}>
               {winner.title}
             </p>
 
             <div className="gold-rule"></div>
-
-            <p className="result-description">
-              {winner.description}
-            </p>
+            <p className="result-description">{winner.description}</p>
 
             <blockquote>
               “{winner.quote}”
@@ -505,17 +413,10 @@ function App() {
             </blockquote>
 
             <div className="result-actions">
-              <button
-                className="start-button compact"
-                onClick={shareResult}
-              >
+              <button className="start-button compact" onClick={shareResult}>
                 ✦ SHARE YOUR RESULT ✦
               </button>
-
-              <button
-                className="restart-button"
-                onClick={startQuiz}
-              >
+              <button className="restart-button" onClick={startQuiz}>
                 ↻ TRY AGAIN
               </button>
             </div>
@@ -527,7 +428,6 @@ function App() {
               src={winner.portrait}
               alt={`${winner.name} villain portrait`}
             />
-
             <div className="portrait-caption">
               THE VILLAIN LAB
               <span>✦</span>
